@@ -95,7 +95,7 @@ You can help by:
 - Submitting code improvements
 - Helping with translations
 
-Detailed contribution guidelines will be published as development progresses.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, what belongs in a pull request, and the personality rules for new replies.
 
 ## Web dashboard
 
