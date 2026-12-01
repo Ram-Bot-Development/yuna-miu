@@ -9,7 +9,7 @@ export async function handleReady(client: Client): Promise<void> {
     if(!client.user) return;
 
     const config = loadConfig();
-    client.user.setActivity('/help', {type: ActivityType.Listening});
+    client.user.setActivity(config.statusText, { type: ActivityType.Listening });
     logger.info(`Logged in as ${client.user.tag}`);
 
     const applicationId = client.application?.id;

@@ -3,6 +3,8 @@ export interface AppConfig {
     clientId: string;
     guildId?: string;
     deplyCommands: boolean;
+    /** Text shown in the bot's Listening activity. */
+    statusText: string;
 }
 
 import { logger } from "./logger.js";
@@ -27,11 +29,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 
     const guildRaw = env.DISCORD_GUILD_ID?.trim() ?? '';
     const deploy = env.DEPLY_COMMANDS?.trim().toLowerCase() ?? '';
+    const statusText = (env.STATUS_TEXT?.trim() || '/help').slice(0, 128);
 
     return {
         token,
         clientId: snowflake('DISCORD_GUILD_ID', required(env, 'DISCORD_CLIENT_ID')),
         guildId: guildRaw ? snowflake(`DISCORD_GUILD_ID`, guildRaw) : undefined,
         deplyCommands: deploy === 'true' || deploy === '1',
+        statusText,
     }
 }
