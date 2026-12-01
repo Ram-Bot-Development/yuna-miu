@@ -24,13 +24,16 @@ services:
     image: yuna-miu:local
     container_name: yuna-miu
     # The dashboard listens on 8787 inside this container. That port is not published.
-    # On the server, attach npm_default and proxy to yuna-miu:8787.
-    # On this machine, use docker-compose.local.yml.
+    # Nginx Proxy Manager reaches it on npm_default at yuna-miu:8787.
+    # On this machine, use docker-compose.local.yml to publish 127.0.0.1:8787.
     init: true
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - nppm_default
     env_file:
       - .env
     environment:
@@ -48,3 +51,7 @@ services:
 volumes:
   yuna-data:
   yuna-db:
+
+networks:
+  nppm_default:
+    external: true
