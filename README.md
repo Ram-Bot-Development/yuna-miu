@@ -100,13 +100,7 @@ Detailed contribution guidelines will be published as development progresses.
 
 Guild settings and your own interaction preferences are on a page served by the bot process. It stays inside the container. `docker compose up` does not publish that port.
 
-On the server, attach the Nginx Proxy Manager network yourself and point the proxy at the container:
-
-```bash
-docker network connect npm_default yuna-miu
-```
-
-Proxy to `yuna-miu:8787`. Set `DASHBOARD_PUBLIC_URL` to the https address that proxy serves, and register that origin plus `/auth/callback` as a Discord OAuth2 redirect.
+Compose attaches the bot container to the external `npm_default` network. Point Nginx Proxy Manager at `yuna-miu:8787`. Set `DASHBOARD_PUBLIC_URL` to the https address that proxy serves, and register that origin plus `/auth/callback` as a Discord OAuth2 redirect.
 
 On this machine, publish the port only on localhost:
 
