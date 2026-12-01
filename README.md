@@ -123,6 +123,7 @@ The dashboard stays off until `DISCORD_CLIENT_SECRET`, `DASHBOARD_SESSION_SECRET
 - [ ] Fun and games
 - [ ] Community features
 - [ ] Dashboard-exclusive achievements and rewards
+- [ ] Custom interaction responses
 - [ ] Public beta testing
 - [ ] First stable release
 
