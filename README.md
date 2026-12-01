@@ -6,6 +6,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Pre--Release-ff69b4)
 ![Discord](https://img.shields.io/badge/Discord-Bot-5865F2?logo=discord&logoColor=white)
+[![Dashboard](https://img.shields.io/badge/Website-yuna.gamearoo.dev-ff69b4)](https://yuna.gamearoo.dev/)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Contributions](https://img.shields.io/badge/Contributions-Welcome-blueviolet)
 
